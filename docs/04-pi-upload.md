@@ -1,6 +1,6 @@
-# Method 2 — send the uploader with a Raspberry Pi
+# Method 2 — send the uploader with a Raspberry Pi or Linux desktop
 
-Use this method with a **full Raspberry Pi running Linux**, such as a Pi 3B. The Pi acts as a Bluetooth controller. Your computer tells it which inputs to send.
+Use this method with a **full Raspberry Pi running Linux**, such as a Pi 3B, or an Arch-based Linux desktop with Bluetooth. The computer running the bridge acts as a Bluetooth controller. The PC companion tells it which inputs to send.
 
 First finish [Prepare your computer and editor](02-existing-editor.md). You need the generated **build/TYPE_THIS_EXACT.lua** and your uploader slot number.
 
@@ -13,7 +13,24 @@ First finish [Prepare your computer and editor](02-existing-editor.md). You need
 
 If your Pi bridge already works, you can use its existing private connection file with the companion. To apply the compatibility fixes described here, update the Pi service using step 2 first.
 
-## 2. Install the bridge on the Pi
+## 2A. Install the bridge on an Arch-based Linux desktop
+
+Use this option when the computer running the PC companion has a working Bluetooth adapter and `systemd`. No Raspberry Pi is needed.
+
+1. Open a terminal in this checkout.
+2. Run the Arch/CachyOS installer:
+
+   ```sh
+   sudo bash pi/install-arch.sh
+   ```
+
+   The installer detects the first Bluetooth adapter, installs the pinned NXBT dependency, enables the local bridge, and writes a private connection file to `~/seedsow-connection-local.json`. Use `SEEDSOW_ADAPTER=hci1 sudo -E bash pi/install-arch.sh` if the desired adapter is not the first one.
+3. Start the companion on the same computer and import `~/seedsow-connection-local.json` in **Optional: connect Pi**. The connection host is `127.0.0.1`; this is intentional because the bridge and companion are local.
+4. Continue with **Connect the controller to the console** below. For this local setup, replace “Pi” with “computer”.
+
+Keep the connection file private; it contains the bridge authentication token.
+
+## 2B. Install the bridge on the Pi
 
 You need a Pi with Bluetooth, a Debian-based Linux installation with `apt` and `systemd`, and SSH enabled. Connect it to your local network. Write down its IP address and the username you created when setting it up.
 

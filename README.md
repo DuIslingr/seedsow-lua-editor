@@ -14,7 +14,7 @@ This guide starts with the **Seedsow Lua Editor already working on your console*
 | Method | What you use | Instructions |
 | --- | --- | --- |
 | Manual entry | An ordinary controller or a USB keyboard | [Type the uploader](docs/03-manual-entry.md) |
-| Raspberry Pi | A full Raspberry Pi running Linux and acting as a Bluetooth controller | [Send with a Pi](docs/04-pi-upload.md) |
+| Raspberry Pi or Arch-based Linux desktop | A full Raspberry Pi, or a Linux computer with Bluetooth acting as a controller | [Send with a Pi or Linux desktop](docs/04-pi-upload.md) |
 | Pico 2 W, standalone | Pico 2 W plus USB data cable; no UART adapter or jumper wires | [Configure, flash and send](docs/09-pico2w-standalone.md) |
 | Pico, externally controlled | An RP2040 Pico or RP2350 Pico 2 W with a USB-to-UART adapter, or an existing compatible wireless HTTP bridge | [Set up and send with a Pico](docs/07-pico-upload.md) |
 | Plume USB | A modded Switch 1 running Plume USB, connected to the target console as a USB keyboard | [RealRobertBrownieJr’s Plume walkthrough](https://github.com/RealRobertBrownieJr/seedsow-artemis-plume-installer) |
