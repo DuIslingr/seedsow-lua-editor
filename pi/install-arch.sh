@@ -44,6 +44,11 @@ fi
     echo 'No Bluetooth adapter found. Set SEEDSOW_ADAPTER=hci0 (or similar) and retry.' >&2
     exit 1
 }
+if [[ "$adapter" == /org/bluez/* ]]; then
+    adapter_path=$adapter
+else
+    adapter_path="/org/bluez/$adapter"
+fi
 
 bind=${SEEDSOW_BIND:-127.0.0.1}
 port=${SEEDSOW_PORT:-39391}
@@ -91,7 +96,7 @@ if [[ -e /etc/seedsow-input.json ]]; then
     echo 'The bridge configuration appeared during installation; refusing to continue.' >&2
     exit 1
 fi
-SEEDSOW_SELECTED_ADAPTER="$adapter" \
+SEEDSOW_SELECTED_ADAPTER="$adapter_path" \
 SEEDSOW_SELECTED_BIND="$bind" \
 SEEDSOW_SELECTED_PORT="$port" \
 python3 - <<'PY'
